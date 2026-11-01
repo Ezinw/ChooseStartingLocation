@@ -1,5 +1,4 @@
 ﻿using MelonLoader;
-using UnityEngine;
 
 namespace ChooseStartingLocation
 {
@@ -10,7 +9,7 @@ namespace ChooseStartingLocation
         public override void OnInitializeMelon()
         {
             base.OnInitializeMelon();
-            Debug.Log($"[{Info.Name}] Version {Info.Version} loaded!");
+            MelonLogger.Msg($"[{Info.Name}] Version {Info.Version} loaded!");
             Settings.OnLoad();
         }
     }

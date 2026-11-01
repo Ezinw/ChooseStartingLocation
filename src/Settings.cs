@@ -98,13 +98,13 @@ namespace ChooseStartingLocation
 
         [Section("Starting Location")]
         [Name("Choose Starting Location")]
-        [Choice("Builder's Bridge", "Cave to Keeper's Pass South", "Forester's Hermitage", "Random")]
+        [Choice("Builder's Bridge", /*"Cave to Keeper's Pass South",*/ "Forester's Hermitage", "Random")]
         public KeepersPassNorthLocation keepersPassNorthLocation = KeepersPassNorthLocation.BuildersBridge;
 
         [Section("Starting Location")]
         [Name("Choose Starting Location")]
-        [Choice("Cave to Keeper's Pass North", "Fishing Hut", "Mirthless Fork", "Scenic View", "The Toe", "Random")]
-        public KeepersPassSouthLocation keepersPassSouthLocation = KeepersPassSouthLocation.CaveKPN;
+        [Choice(/*"Cave to Keeper's Pass North",*/ "Fishing Hut", "Mirthless Fork", "Scenic View", "The Toe", "Random")]
+        public KeepersPassSouthLocation keepersPassSouthLocation = KeepersPassSouthLocation.FishingHut;
 
         [Section("Starting Location")]
         [Name("Choose Starting Location")]
@@ -130,8 +130,8 @@ namespace ChooseStartingLocation
 
         [Section("Starting Location")]
         [Name("Choose Starting Location")]
-        [Choice("Cave (Lower)", "Cave (Upper)", "Raven Falls Trestle", "Ravine Basin", "Shunting Yard", "Train Car", "Random")]
-        public RavineLocation ravineLocation = RavineLocation.CaveLower;
+        [Choice(/*"Cave (Lower)", "Cave (Upper)",*/ "Raven Falls Trestle", "Ravine Basin", "Shunting Yard", "Train Car", "Random")]
+        public RavineLocation ravineLocation = RavineLocation.RavenFallsTrestle;
 
         [Section("Starting Location")]
         [Name("Choose Starting Location")]

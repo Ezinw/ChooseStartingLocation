@@ -65,11 +65,11 @@ namespace ChooseStartingLocation
     }
     public enum KeepersPassNorthLocation
     {
-        BuildersBridge, CaveKPS, ForestersHermitage, Random
+        BuildersBridge, /*CaveKPS,*/ ForestersHermitage, Random
     }
     public enum KeepersPassSouthLocation
     {
-        CaveKPN, FishingHut, MirthlessFork, ScenicView, TheToe, Random
+        /*CaveKPN,*/ FishingHut, MirthlessFork, ScenicView, TheToe, Random
     }
     public enum MountainTownLocation
     {
@@ -91,7 +91,7 @@ namespace ChooseStartingLocation
     }
     public enum RavineLocation
     {
-        CaveLower, CaveUpper, RavenFallsTrestle, RavineBasin, ShuntingYard, TrainCar, Random
+        /*CaveLower, CaveUpper,*/ RavenFallsTrestle, RavineBasin, ShuntingYard, TrainCar, Random
     }
     public enum SunderedPassLocation
     {
@@ -705,8 +705,8 @@ namespace ChooseStartingLocation
             {
                 case KeepersPassNorthLocation.BuildersBridge:
                     return new Location("Builder's Bridge", Region.BlackrockTransitionZone, 417.76f, 255.6139f, -126.15f);
-                case KeepersPassNorthLocation.CaveKPS:
-                    return new Location("Cave to Keeper's Pass South", "CanyonRoadCave", Region.BlackrockTransitionZone, true, true, 101.1f, -7.3f, -14.4f, 100.2f, 30.8f);
+                /*case KeepersPassNorthLocation.CaveKPS:
+                    return new Location("Cave to Keeper's Pass South", "CanyonRoadCave", Region.BlackrockTransitionZone, true, true, 101.1f, -7.3f, -14.4f, 100.2f, 30.8f);*/
                 case KeepersPassNorthLocation.ForestersHermitage:
                     return new Location("Forester's Hermitage", Region.BlackrockTransitionZone, 756.6f, 246.3f, -164.6f, 60.2f, 19.2f);
                 case KeepersPassNorthLocation.Random:
@@ -723,8 +723,8 @@ namespace ChooseStartingLocation
         {
             switch (location)
             {
-                case KeepersPassSouthLocation.CaveKPN:
-                    return new Location("Cave to Keeper's Pass North", "CanyonRoadCave", Region.CanyonRoadTransitionZone, true, true, 176.8f, -3.4f, -30.4f, 336.8f, 24.3f);
+                /*case KeepersPassSouthLocation.CaveKPN:
+                    return new Location("Cave to Keeper's Pass North", "CanyonRoadCave", Region.CanyonRoadTransitionZone, true, true, 176.8f, -3.4f, -30.4f, 336.8f, 24.3f);*/
                 case KeepersPassSouthLocation.FishingHut:
                     return new Location("Fishing Hut", Region.CanyonRoadTransitionZone, 231.8f, 41.7f, 422.4f, 155.1f, 5.6f);
                 case KeepersPassSouthLocation.MirthlessFork:
@@ -985,10 +985,10 @@ namespace ChooseStartingLocation
         {
             switch (location)
             {
-                case RavineLocation.CaveLower:
+                /*case RavineLocation.CaveLower:
                     return new Location("Cave (Lower)", Region.RavineTransitionZone, -486.2f, 22.7f, -229.5f, 5.2f, -6.8f);
                 case RavineLocation.CaveUpper:
-                    return new Location("Cave (Upper)", Region.RavineTransitionZone, -1033.1f, 138.5f, -292.2f, 317.6f, -6.0f);
+                    return new Location("Cave (Upper)", Region.RavineTransitionZone, -1033.1f, 138.5f, -292.2f, 317.6f, -6.0f);*/
                 case RavineLocation.RavenFallsTrestle:
                     return new Location("Raven Falls Trestle", Region.RavineTransitionZone, -9.1f, 135.2f, 19.2f, 349.9f, -13.7f);
                 case RavineLocation.RavineBasin:
@@ -1040,7 +1040,7 @@ namespace ChooseStartingLocation
                 case TimberwolfMountainLocation.CaveLower:
                     return new Location("Cave (Lower)", "MountainCaveA", Region.CrashMountainRegion, true, true, -12.7f, 17.7f, 11.7f, 212.4f, 29.4f);
                 case TimberwolfMountainLocation.CaveUpper:
-                    return new Location("Cave (Upper)", "MountainCaveA", Region.CrashMountainRegion, true, true, -26.2f, 4.3f, 38.8f, 64.1f, 5.2f);
+                    return new Location("Cave (Upper)", "MountainCaveA", Region.CrashMountainRegion, true, true, -5.4f, 34.9f, 39.8f, 186.6f, 19.8f);
                 case TimberwolfMountainLocation.CaveUnnamed:
                     return new Location("Cave (Unnamed)", Region.CrashMountainRegion, 1824.5f, 156.6f, 1074.8f, 254.7f, 2.9f);
                 case TimberwolfMountainLocation.CaveAC:
