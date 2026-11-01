@@ -112,6 +112,102 @@ namespace ChooseStartingLocation
     }
 
 
+    [HarmonyPatch(typeof(Panel_Map), nameof(Panel_Map.Enable), typeof(bool), typeof(bool))]
+    internal static class SetCorrectMapNameForRegion
+    {
+        private static void Postfix(Panel_Map __instance, bool enable, bool cameFromDetailSurvey)
+        {
+            if (!enable)
+                return;
+
+            if (Settings.settings.modFunction == ModFunction.Disabled)
+                return;
+
+            if (Implementation.startLocation == null)
+                return;
+
+            string sceneName = Implementation.startLocation.scene;
+
+            if (string.IsNullOrEmpty(sceneName))
+                return;
+
+            if (GameManager.m_ActiveScene != sceneName)
+                return;
+
+            if (TrySelectMap(__instance, sceneName))
+                return;
+
+            string getRegionForScene = InterfaceManager.GetRegionForScene(sceneName);
+
+            if (TrySelectMap(__instance, getRegionForScene))
+                return;
+
+            RegionSpecification? regionSpec = GetRegionSpecificationForLocation(Implementation.startLocation);
+
+            if (regionSpec != null)
+                TrySelectMap(__instance, regionSpec.name);
+        }
+
+        private static bool TrySelectMap(Panel_Map panelMap, string mapName)
+        {
+            if (panelMap == null || string.IsNullOrEmpty(mapName))
+                return false;
+
+            panelMap.UnlockRegionMap(mapName);
+
+            int index = FindMapIndex(panelMap, mapName);
+
+            if (index < 0)
+                return false;
+
+            panelMap.m_RegionSelectedIndex = index;
+            panelMap.SetRegion(mapName);
+            panelMap.ForceUpdateRegion();
+
+            return true;
+        }
+
+        private static int FindMapIndex(Panel_Map panelMap, string name)
+        {
+            if (panelMap.m_UnlockedRegionNames == null || string.IsNullOrEmpty(name))
+            {
+                return -1;
+            }
+
+            for (int i = 0; i < panelMap.m_UnlockedRegionNames.Count; i++)
+            {
+                if (panelMap.m_UnlockedRegionNames[i] == name)
+                    return i;
+            }
+
+            return -1;
+        }
+
+        private static RegionSpecification? GetRegionSpecificationForLocation(Location location)
+        {
+            string regionName = location.region.ToString();
+
+            try
+            {
+                var regionLoader = UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<RegionSpecification>(regionName);
+
+                RegionSpecification regionSpec = regionLoader.WaitForCompletion();
+
+                if (regionSpec != null)
+                    return regionSpec;
+
+                //MelonLogger.Warning($"RegionSpecification not found: {regionName}");
+            }
+            catch (Exception ex)
+            {
+                MelonLogger.Warning($"Failed to load RegionSpecification '{regionName}': {ex.Message}");
+            }
+
+            return null;
+        }
+    }
+
+
     [HarmonyPatch(typeof(StartGear), nameof(StartGear.AddAllToInventory))]
     internal class CustomStartingLocation
     {
