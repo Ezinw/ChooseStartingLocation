@@ -62,7 +62,7 @@ namespace ChooseStartingLocation
             if (sceneSet == null)
                 return true;
 
-            RegionSpecification? regionSpec = GetRegionSpecificationForLocation(location);
+            RegionSpecification regionSpec = GetRegionSpecificationForLocation(location);
 
             __instance.m_ForceSceneLoad = sceneSet;
             __instance.m_ForceSpawnPoint = null;
@@ -87,7 +87,7 @@ namespace ChooseStartingLocation
             return false;
         }
 
-        private static RegionSpecification? GetRegionSpecificationForLocation(Location location)
+        private static RegionSpecification GetRegionSpecificationForLocation(Location location)
         {
             string regionName = location.region.ToString();
 
@@ -142,7 +142,7 @@ namespace ChooseStartingLocation
             if (TrySelectMap(__instance, getRegionForScene))
                 return;
 
-            RegionSpecification? regionSpec = GetRegionSpecificationForLocation(Implementation.startLocation);
+            RegionSpecification regionSpec = GetRegionSpecificationForLocation(Implementation.startLocation);
 
             if (regionSpec != null)
                 TrySelectMap(__instance, regionSpec.name);
@@ -183,7 +183,7 @@ namespace ChooseStartingLocation
             return -1;
         }
 
-        private static RegionSpecification? GetRegionSpecificationForLocation(Location location)
+        private static RegionSpecification GetRegionSpecificationForLocation(Location location)
         {
             string regionName = location.region.ToString();
 

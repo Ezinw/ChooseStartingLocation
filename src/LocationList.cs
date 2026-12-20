@@ -542,7 +542,7 @@ namespace ChooseStartingLocation
                 case DesolationPointLocation.KatiesSecludedCorner:
                     return new Location("Katie's Secluded Corner", Region.WhalingStationRegion, 168.2f, 89.4f, 963.3f, 46.2f, 19.1f);
                 case DesolationPointLocation.LittleIsland:
-                    return new Location("Little Island", Region.WhalingStationRegion, 1193.7f, 17.2f, 725.2f, 279.2f, -8.2f);
+                    return new Location("Little Island", Region.WhalingStationRegion, 1115.9f, 21.7f, 834.5f, 164.9f, 20.8f);
                 case DesolationPointLocation.LonelyLighthouse:
                     return new Location("Lonely Lighthouse", "LightHouseA", Region.WhalingStationRegion, true, false);
                 case DesolationPointLocation.MattsTruck:

@@ -1,7 +1,7 @@
 # Choose Starting Location
 All credit goes to [Cass](https://github.com/GruffCassquatch) for creating this mod.
 
-Updated for TLD 2.59 - Iron Road DLC
+Updated for TLD 2.61 - Iron Road DLC
 
 Allows you to choose your starting location when starting a new Sandbox game. 
 The idea is to add more variety and to allow better roleplaying/storytelling options. 
